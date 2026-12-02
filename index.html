@@ -159,6 +159,63 @@ nav.tabs button[aria-current="page"]{color:var(--bur)}
 .pdf span{font-size:12.5px;color:var(--mut)}
 .pdf button{padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700;background:var(--chip);color:var(--bur);border:1px solid var(--line)}
 .pdf button.main{background:var(--gold-metal);color:#0B0B0C;border:0}
+.search{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);margin:0 0 12px}
+.btn.big{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;font-size:16px;border-radius:14px}
+.btn.add{margin-bottom:12px}.btn.add span{font-size:22px;line-height:1}
+.btn.armed{background:#7F1D1D;color:#fff;border-color:#7F1D1D}
+.grp{font-family:var(--f-display);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+.seg.big button{padding:12px;font-size:14.5px}
+.seg button{min-height:44px}
+.seg button.recb[aria-pressed="true"]{background:var(--silver-metal);color:#0B0B0C;border-color:var(--silver)}
+.slot{min-height:64px}
+.slot .t{display:flex;flex-direction:column;font-size:15px;line-height:1.2}
+.slot .t small,.slot .n small{display:block;color:var(--mut);font-weight:500;font-size:12.5px;margin-top:2px}
+.slot .go{font-size:24px;color:var(--mut);font-weight:400}
+.slot[disabled]{opacity:.55}
+.badge.pend{background:#5A2A2A;color:#FCA5A5}
+.fhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.fhead h1{font-size:21px}
+.back{padding:9px 12px 9px 8px;border-radius:10px;background:var(--chip);color:var(--bur);font-weight:700;font-size:14px;white-space:nowrap}
+.prev{margin-bottom:16px;pointer-events:none;border-color:var(--bur)}
+.fs{margin:0 0 18px}
+.fs.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:14px}
+.fl{font-family:var(--f-display);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--bur);margin:0 0 8px}
+.fs.card .fl{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px;scroll-snap-type:x proximity}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:15px;font-weight:600;color:var(--ink);scroll-snap-align:start}
+.chip[aria-pressed="true"],.chip.on{background:var(--bur);color:var(--on-bur);border-color:var(--bur)}
+.chip.on span{margin-left:4px;opacity:.7}
+.chip.add{border-style:dashed;color:var(--bur)}
+.chip[disabled]{opacity:.4}
+.other{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13.5px;color:var(--mut);font-weight:600}
+.other input,.money input,.fld input,.fld textarea{font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0;box-sizing:border-box}
+.other input{width:auto}
+.dateb{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:16px;overflow:hidden}
+.dateb.small{padding:11px 12px;font-size:15px;background:var(--bg);color:var(--ink)}
+.dateb .chg{color:var(--bur);font-size:14px}
+.dateb input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px}
+.fld{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;color:var(--mut)}
+.fld > span{font-size:13px}
+.fld input,.fld textarea{width:100%}
+.fld textarea{min-height:84px;resize:vertical}
+.fld small{font-weight:500;font-size:12px}
+.money{display:flex;align-items:center;gap:8px}.money b{color:var(--ink);font-size:15px}.money input{flex:1}
+.savebar{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;padding:10px 0;margin-top:8px;background:linear-gradient(to top,var(--bg) 70%,transparent);z-index:3}
+.savebar .btn.del{flex:0 0 auto;min-height:52px;padding:0 16px}
+.savebar .btn.big{flex:1}
+.lockcard{text-align:center;padding:30px 4px}
+.lockic{width:64px;height:64px;border-radius:20px;margin:0 auto 16px;display:grid;place-items:center;background:var(--chip);color:var(--bur)}
+.lockic svg{width:30px;height:30px}
+.lockcard .hint{margin:8px auto 20px;max-width:320px}
+.pinf{display:grid;gap:12px;width:100%;max-width:320px;margin:0 auto;box-sizing:border-box}
+.pinf input::placeholder{letter-spacing:.08em;font-size:18px}
+.pinf input,.btn.big{width:100%;box-sizing:border-box;min-width:0}
+.pinf input{font:inherit;font-size:28px;letter-spacing:.5em;text-align:center;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.pdf{min-height:64px}
+.pdf button{min-height:44px;padding:0 14px}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head><body>
@@ -284,7 +341,7 @@ function vAlumnos(m){
   const i=document.getElementById("q");i.oninput=()=>{q=i.value;const p=i.selectionStart;render();const j=document.getElementById("q");j.focus();j.setSelectionRange(p,p)};
 }
 /* ===== PDFs por alumno ===== */
-let RAW=null;
+let RAW=null,pq="";
 function pdfList(){
   const t=iso(today());
   return ST.filter(s=>s.ev&&s.ev.length).map(s=>({s,up:s.ev.filter(e=>e.date>=t).length}))
@@ -292,43 +349,54 @@ function pdfList(){
 }
 function pdfDoc(s){return MarineraPDF.build(s,iso(today()))}
 function pdfFile(s){return new File([pdfDoc(s).output("blob")],MarineraPDF.fileName(s.name),{type:"application/pdf"})}
+async function sharePdfs(list,title){
+  const fs=list.map(pdfFile);
+  if(navigator.canShare&&navigator.canShare({files:fs}))await navigator.share({files:fs,title});
+  else fs.forEach(f=>{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()});
+}
 function vPdfs(m){
   const L=pdfList(),ready=!!window.jspdf;
-  m.innerHTML=`<h1 style="margin-bottom:6px">PDFs de alumnos</h1><p class="hint">Se arman en el momento con lo que hay en el Sheet: una hoja por alumno, con clases normales y recuperaciones.</p>`+
-  (L.length?`<div class="acts" style="margin-bottom:12px"><button class="btn" id="allpdf" ${ready?"":"disabled"}>Compartir todos (${L.length})</button></div><div class="stl">`+L.map((x,i)=>{
-    const s=x.s,ren=s.ren?P(s.ren):null;
-    return `<div class="pdf"><div><b>${esc(s.name)}</b><span>${s.ev.length} ${s.ev.length===1?"sesión":"sesiones"} · ${x.up?x.up+" por venir":"sin clases por venir"}${ren?" · renueva "+fmt(ren):""}</span></div><button data-i="${i}" data-a="ver" ${ready?"":"disabled"}>Ver</button><button class="main" data-i="${i}" data-a="sh" ${ready?"":"disabled"}>Compartir</button></div>`}).join("")+'</div>'
+  const F=L;
+  const row=x=>{const s=x.s,ren=s.ren?P(s.ren):null,i=L.indexOf(x);
+    return `<div class="pdf" data-n="${esc(MarineraParse.norm(s.name))}"><div><b>${esc(s.name)}</b><span>${x.up?`${x.up} ${x.up===1?"clase":"clases"} por venir`:"Terminó sus clases"}${ren?" · renueva "+fmt(ren):""}</span></div><button data-i="${i}" data-a="ver" ${ready?"":"disabled"} aria-label="Ver PDF de ${esc(s.name)}">Ver</button><button class="main" data-i="${i}" data-a="sh" ${ready?"":"disabled"} aria-label="Enviar PDF de ${esc(s.name)}">Enviar</button></div>`};
+  const act=F.filter(x=>x.up),done=F.filter(x=>!x.up);
+  m.innerHTML=`<h1 style="margin-bottom:4px">PDFs de alumnos</h1><p class="hint">Toca <b>Enviar</b> para mandarlo por WhatsApp o guardarlo. Siempre salen con lo último del horario.</p>`+
+  (L.length?`<input class="search" id="pq" type="search" placeholder="Buscar alumno" value="${esc(pq)}" autocomplete="off">
+   <button class="btn big" id="allpdf" ${ready&&act.length?"":"disabled"}>Enviar todos los de este periodo (${L.filter(x=>x.up).length})</button>
+   ${!ready?'<p class="hint" style="text-align:center;margin-top:10px">Preparando PDFs…</p>':""}
+   ${act.length?`<div class="grpw"><h2 class="grp">Con clases por venir</h2><div class="stl">${act.map(row).join("")}</div></div>`:""}
+   ${done.length?`<div class="grpw"><h2 class="grp">Ya terminaron</h2><div class="stl">${done.map(row).join("")}</div></div>`:""}
+   <div class="empty" id="pnone" hidden>Nadie con ese nombre.</div>`
   :'<div class="empty">No hay alumnos con clases en el Sheet.</div>');
+  const qi=document.getElementById("pq");
+  const filt=()=>{const n=MarineraParse.norm(pq);let any=false;m.querySelectorAll(".pdf").forEach(r=>{const ok=!n||r.dataset.n.includes(n);r.hidden=!ok;any=any||ok});
+    m.querySelectorAll(".grpw").forEach(g=>g.hidden=![...g.querySelectorAll(".pdf")].some(r=>!r.hidden));const no=document.getElementById("pnone");if(no)no.hidden=any};
+  if(qi){qi.oninput=()=>{pq=qi.value;filt()};filt()}
   if(!ready){MarineraPDF.ensure().then(()=>{if(view==="pdfs")render()}).catch(()=>toast("Sin conexión para armar PDFs"));return}
   m.querySelectorAll(".pdf button").forEach(b=>b.onclick=async()=>{
     const s=L[+b.dataset.i].s;
     try{
       if(b.dataset.a==="ver"){const u=URL.createObjectURL(pdfDoc(s).output("blob"));const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return}
-      const f=pdfFile(s);
-      if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"Horario de "+s.name});
-      else{const u=URL.createObjectURL(f);const a=document.createElement("a");a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove()}
+      await sharePdfs([s],"Horario de "+s.name);
     }catch(e){if(e&&e.name!=="AbortError")toast("No se pudo abrir el PDF")}
   });
   const all=document.getElementById("allpdf");
-  if(all)all.onclick=async()=>{
-    try{const fs=L.map(x=>pdfFile(x.s));
-      if(navigator.canShare&&navigator.canShare({files:fs}))await navigator.share({files:fs,title:"Horarios de alumnos"});
-      else fs.forEach(f=>{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()});
-    }catch(e){if(e&&e.name!=="AbortError")toast("No se pudieron compartir")}
-  };
+  if(all)all.onclick=async()=>{try{await sharePdfs(L.filter(x=>x.up).map(x=>x.s),"Horarios de alumnos")}catch(e){if(e&&e.name!=="AbortError")toast("No se pudieron enviar")}};
 }
 
 /* ===== Editar (escribe en el Sheet con PIN) ===== */
-let PIN=null,emode="clases",editing=null,busy=false;
+let PIN=null,emode="clases",editing=null,busy=false,aq="";
 try{PIN=localStorage.getItem("mar_pin")}catch(e){}
 try{const v=localStorage.getItem("mar_emode");if(v==="clases"||v==="alumnos")emode=v}catch(e){}
 const RG=/(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})/g;
 const TAGS=/\(\s*(recuperaci[oó]n|particular|pareja|sola)\s*\)/ig;
+const h12=t=>{if(!t)return"—";let[h,m]=t.split(":").map(Number);const pm=h>=12;h=h%12||12;return h+(m?":"+pad(m):"")+(pm?" pm":" am")};
+const addMin=(t,n)=>{const x=mins(t)+n;return pad(Math.floor(x/60)%24)+":"+pad(x%60)};
 async function post(body){
   const url=(window.MARINERA_SCRIPT_URL||"").trim();
-  let r;try{r=await fetch(url,{method:"POST",body:JSON.stringify(Object.assign({pin:PIN},body))})}catch(e){throw new Error("Sin conexión")}
-  let j;try{j=await r.json()}catch(e){throw new Error("Falta activar la edición en el Apps Script")}
-  if(!j.ok){throw new Error({pin:"PIN incorrecto",conflict:"Alguien cambió esa celda antes. Revisa y vuelve a intentar",tab:"No existe la pestaña en el Sheet"}[j.error]||("Error: "+(j.msg||j.error)))}
+  let r;try{r=await fetch(url,{method:"POST",body:JSON.stringify(Object.assign({pin:PIN},body))})}catch(e){throw new Error("Sin conexión. Intenta de nuevo")}
+  let j;try{j=await r.json()}catch(e){throw new Error("No se pudo guardar. Intenta de nuevo")}
+  if(!j.ok){throw new Error({pin:"PIN incorrecto",conflict:"Ese dato cambió hace un momento. Revisa y vuelve a guardar",tab:"No existe esa pestaña en el Sheet"}[j.error]||("Error: "+(j.msg||j.error)))}
   if(j.tabs){apply(j);try{localStorage.setItem("mar_cache",JSON.stringify(j))}catch(e){}}
   return j;
 }
@@ -347,13 +415,13 @@ function dayBlock(d){
   return{tab,k,end,last:end===v.length,slots};
 }
 function parseSlot(s){
-  const rs=[...s.t.matchAll(RG)];
-  const p=x=>pad(+x);
+  const rs=[...s.t.matchAll(RG)],p=x=>pad(+x);
+  const who=s.n.replace(TAGS," ").replace(/\s+/g," ").replace(/[\s,]+$/,"").trim();
   return{start:rs.length?p(rs[0][1])+":"+rs[0][2]:"",end:rs.length?p(rs[rs.length-1][3])+":"+rs[rs.length-1][4]:"",
     rec:/recuperaci/i.test(s.n),tipo:/\(\s*pareja\s*\)/i.test(s.n)?"pareja":(/\(\s*(particular|sola)\s*\)/i.test(s.n)?"particular":"grupal"),
-    who:s.n.replace(TAGS," ").replace(/\s+/g," ").replace(/[\s,]+$/,"").trim()}
+    who:who?who.split(",").map(x=>x.trim()).filter(Boolean):[]}
 }
-const compose=f=>({t:`${f.start}-${f.end}`,n:f.who.trim()+(f.tipo!=="grupal"?` (${f.tipo})`:"")+(f.rec?" (recuperación)":"")});
+const compose=f=>({t:`${f.start}-${f.end}`,n:f.who.join(", ")+(f.tipo!=="grupal"?` (${f.tipo})`:"")+(f.rec?" (recuperación)":"")});
 async function addClass(date,f){
   const b=dayBlock(date);if(!b)throw new Error("El "+fmt(P(date))+" no está en el Sheet. Crea la pestaña de ese mes");
   const c=compose(f),free=b.slots.find(s=>!s.t.trim()&&!s.n.trim());
@@ -361,94 +429,177 @@ async function addClass(date,f){
   if(free)row=free.row;else if(b.last)row=b.end+1;else{row=b.end+1;ins=row}
   return post({action:"set",tab:b.tab,insertBefore:ins,cells:[{r:row,c:2*b.k+1,v:c.t,old:""},{r:row,c:2*b.k+2,v:c.n,old:""}]});
 }
+function twoTap(btn,label,fn){btn.onclick=()=>{if(btn.dataset.armed){fn();return}btn.dataset.armed=1;const o=btn.textContent;btn.textContent=label;btn.classList.add("armed");setTimeout(()=>{delete btn.dataset.armed;btn.textContent=o;btn.classList.remove("armed")},3500)}}
+function lockAll(el,on){el.querySelectorAll("button,input,textarea").forEach(x=>x.disabled=on)}
+
 function vEditar(m){
   if(!PIN){
-    m.innerHTML=`<h1 style="margin-bottom:6px">Editar</h1><p class="hint">Los cambios se guardan directo en el Google Sheet y se ven al toque en la app y en los PDFs. Pide el PIN de edición.</p>
-    <form class="form" id="pinf"><label>PIN de edición<input id="pin" inputmode="numeric" autocomplete="off" type="password" required></label><div class="acts"><button class="btn" type="submit">Entrar</button></div></form>`;
-    document.getElementById("pinf").onsubmit=async ev=>{ev.preventDefault();PIN=document.getElementById("pin").value.trim();
-      try{await post({action:"check"});try{localStorage.setItem("mar_pin",PIN)}catch(e){}toast("Edición activada");render()}catch(e){PIN=null;toast(e.message)}};
+    m.innerHTML=`<div class="lockcard"><div class="lockic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>
+    <h1>Editar horario</h1><p class="hint">Lo que cambies aquí se guarda en el Sheet y se ve al toque en la app y en los PDFs.</p>
+    <form id="pinf" class="pinf"><input id="pin" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" type="password" placeholder="PIN" aria-label="PIN de edición" maxlength="8" required><button class="btn big" type="submit">Entrar</button></form></div>`;
+    const pf=document.getElementById("pinf"),pi=document.getElementById("pin");
+    pf.onsubmit=async ev=>{ev.preventDefault();PIN=pi.value.trim();lockAll(pf,true);
+      try{await post({action:"check"});try{localStorage.setItem("mar_pin",PIN)}catch(e){}toast("Listo, ya puedes editar");render()}catch(e){PIN=null;toast(e.message);lockAll(pf,false);pi.value="";pi.focus()}};
     return;
   }
-  let h=`<div class="seg"><button data-e="clases" aria-pressed="${emode==="clases"}">Clases</button><button data-e="alumnos" aria-pressed="${emode==="alumnos"}">Alumnos y planes</button></div>`;
-  m.innerHTML=h+'<div id="ed"></div><div style="margin-top:18px;text-align:center"><button class="copy" id="lock">Cerrar edición en este equipo</button></div>';
-  m.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{emode=b.dataset.e;editing=null;try{localStorage.setItem("mar_emode",emode)}catch(e){}render()});
-  document.getElementById("lock").onclick=()=>{PIN=null;try{localStorage.removeItem("mar_pin")}catch(e){}render()};
-  (emode==="clases"?edClases:edAlumnos)(document.getElementById("ed"));
+  if(editing){(emode==="clases"?formClase:formAlumno)(m);return}
+  m.innerHTML=`<div class="seg big"><button data-e="clases" aria-pressed="${emode==="clases"}">Clases</button><button data-e="alumnos" aria-pressed="${emode==="alumnos"}">Alumnos y planes</button></div><div id="ed"></div>
+    <div style="margin-top:22px;text-align:center"><button class="copy" id="lock">Salir del modo edición</button></div>`;
+  m.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{emode=b.dataset.e;try{localStorage.setItem("mar_emode",emode)}catch(e){}render()});
+  document.getElementById("lock").onclick=()=>{PIN=null;try{localStorage.removeItem("mar_pin")}catch(e){}toast("Edición cerrada");render()};
+  (emode==="clases"?listClases:listAlumnos)(document.getElementById("ed"));
 }
-function names(){return ST.map(s=>`<option value="${esc(s.name)}">`).join("")}
-function edClases(el){
+
+/* --- Clases --- */
+function listClases(el){
   const d=iso(sel),b=RAW?dayBlock(d):null;
-  if(editing){
-    const s=editing.slot,f=s?parseSlot(s):{start:"",end:"",rec:false,tipo:"grupal",who:""};
-    el.innerHTML=`<form class="form" id="cf"><h3>${s?"Editar clase":"Nueva clase"}</h3>
-      <label>Fecha<input type="date" id="fd" value="${d}" required></label>
-      <div class="two"><label>Inicio<input type="time" id="fs" value="${f.start}" step="900" required></label><label>Fin<input type="time" id="fe" value="${f.end}" step="900" required></label></div>
-      <label>Alumno(s)<input id="fw" list="nl" value="${esc(f.who)}" placeholder="Ej. Helen, Eloy, Ariana Gonza" required><small>Varios alumnos separados por coma</small></label><datalist id="nl">${names()}</datalist>
-      <label>Tipo<select id="ft">${["grupal","particular","pareja"].map(t=>`<option value="${t}" ${f.tipo===t?"selected":""}>${t[0].toUpperCase()+t.slice(1)}</option>`).join("")}</select></label>
-      <label class="ck"><input type="checkbox" id="fr" ${f.rec?"checked":""}>Es recuperación</label>
-      <div class="acts"><button class="btn sec" type="button" id="cx">Cancelar</button>${s?'<button class="btn del" type="button" id="dl">Borrar</button>':""}<button class="btn" type="submit" id="sv">Guardar</button></div></form>`;
-    const val=()=>({start:fs.value,end:fe.value,who:fw.value,tipo:ft.value,rec:fr.checked});
-    const fs=el.querySelector("#fs"),fe=el.querySelector("#fe"),fw=el.querySelector("#fw"),ft=el.querySelector("#ft"),fr=el.querySelector("#fr"),fd=el.querySelector("#fd");
-    const run=async(fn,ok)=>{if(busy)return;busy=true;el.querySelectorAll("button").forEach(x=>x.disabled=true);
-      try{await fn();editing=null;toast(ok);sel=clamp(P(fd.value||d));wk=mon(sel);strip();render()}catch(e){toast(e.message);el.querySelectorAll("button").forEach(x=>x.disabled=false)}busy=false};
-    el.querySelector("#cx").onclick=()=>{editing=null;render()};
-    el.querySelector("#cf").onsubmit=ev=>{ev.preventDefault();const v=val();if(v.end<=v.start){toast("La hora de fin debe ser después del inicio");return}
-      run(async()=>{
-        if(!s)return addClass(fd.value,v);
-        const c=compose(v);
-        if(fd.value===d)return post({action:"set",tab:b.tab,cells:[{r:s.row,c:2*b.k+1,v:c.t,old:s.t},{r:s.row,c:2*b.k+2,v:c.n,old:s.n}]});
-        await post({action:"set",tab:b.tab,cells:[{r:s.row,c:2*b.k+1,v:"",old:s.t},{r:s.row,c:2*b.k+2,v:"",old:s.n}]});
-        return addClass(fd.value,v);
-      },"Guardado en el Sheet")};
-    const dl=el.querySelector("#dl");
-    if(dl)dl.onclick=()=>{if(!confirm("¿Borrar esta clase del Sheet?"))return;run(()=>post({action:"set",tab:b.tab,cells:[{r:s.row,c:2*b.k+1,v:"",old:s.t},{r:s.row,c:2*b.k+2,v:"",old:s.n}]}),"Clase borrada")};
-    return;
-  }
   const list=b?b.slots.filter(s=>s.n.trim()&&s.t.match(RG)):[];
-  el.innerHTML=`<div class="dayhead"><div><h1>${DIAS[sel.getDay()]} ${sel.getDate()} de ${MESL[sel.getMonth()]}</h1><p>Toca una clase para cambiarla</p></div></div>`+
-    (!RAW?'<div class="empty">Cargando el Sheet…</div>':!b?'<div class="empty">Ese día no está en el Sheet. Crea la pestaña del mes primero.</div>':
-    '<div class="list">'+(list.length?list.map((s,i)=>{const upc=/campus/i.test(s.n),f=parseSlot(s),c=upc?"var(--upc)":(f.tipo==="grupal"?"var(--bur)":"var(--gold)");
-      return `<button class="slot ${f.rec?"rec":""}" data-i="${i}" style="--c:${c}" ${upc?"disabled":""}><span class="t">${f.start}<br><small style="color:var(--mut);font-weight:500">${f.end}</small></span><span class="n">${esc(upc?s.n.split("\n")[0]:f.who)}${f.rec?' <span class="badge rec">Rec.</span>':""}${f.tipo!=="grupal"&&!upc?` <small style="color:var(--mut)">· ${f.tipo}</small>`:""}</span><span class="go">${upc?"Universidad":"Editar"}</span></button>`}).join(""):'<div class="empty">Sin clases este día.</div>')+'</div>'+
-    '<div class="acts" style="margin-top:14px"><button class="btn" id="nw2">+ Agregar clase este día</button></div>');
-  el.querySelectorAll(".slot").forEach(x=>x.onclick=()=>{editing={slot:list[+x.dataset.i]};render();scrollTo(0,0)});
-  const nb=el.querySelector("#nw2");if(nb)nb.onclick=()=>{editing={slot:null};render();scrollTo(0,0)};
+  el.innerHTML=`<div class="dayhead"><div><h1>${DIAS[sel.getDay()]} ${sel.getDate()} de ${MESL[sel.getMonth()]}</h1><p>Elige el día arriba · toca una clase para cambiarla</p></div></div>`+
+    (!RAW?'<div class="empty">Cargando el horario…</div>':!b?'<div class="empty">Este día no está en el Sheet todavía.<br>Crea la pestaña del mes para poder agregar clases.</div>':
+    `<button class="btn big add" id="nw2"><span aria-hidden="true">+</span> Agregar clase este día</button><div class="list">`+(list.length?list.map((s,i)=>{const upc=/campus/i.test(s.n),f=parseSlot(s),c=upc?"var(--upc)":(f.tipo==="grupal"?"var(--bur)":"var(--gold)");
+      return `<button class="slot ${f.rec?"rec":""}" data-i="${i}" style="--c:${c}" ${upc?"disabled":""}><span class="t">${h12(f.start)}<small>${h12(f.end)}</small></span><span class="n">${esc(upc?s.n.split("\n")[0]:f.who.join(", "))}<small>${upc?"Universidad":(f.tipo[0].toUpperCase()+f.tipo.slice(1))+(f.rec?" · Recuperación":"")}</small></span>${upc?"":'<span class="go" aria-hidden="true">›</span>'}</button>`}).join(""):'<div class="empty">Sin clases este día.</div>')+'</div>');
+  el.querySelectorAll(".slot").forEach(x=>x.onclick=()=>{const s=list[+x.dataset.i];editing={slot:s,date:d,f:parseSlot(s)};render();scrollTo(0,0)});
+  const nb=el.querySelector("#nw2");if(nb)nb.onclick=()=>{editing={slot:null,date:d,f:{start:"",end:"",rec:false,tipo:"grupal",who:[]}};render();scrollTo(0,0)};
 }
-const AHINT={"Primera clase":"Ej. 13 nov","Última clase":"Ej. 10 dic","Renovación":"Ej. 10 dic","Clases del paquete":"Número de clases","Estado de pago":"Pagado / Pendiente","Modalidad":"Grupal / Particular / Pareja"};
-function edAlumnos(el){
+const HOURS=[6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21],DURS=[[60,"1 hora"],[90,"1 h 30"],[120,"2 horas"],[180,"3 horas"]];
+let sq="";
+function formClase(m){
+  const E=editing,f=E.f,s=E.slot,d=E.date;
+  const dur=f.start&&f.end?mins(f.end)-mins(f.start):0;
+  const names=ST.map(x=>x.name).filter((n,i,a)=>a.indexOf(n)===i).sort((a,b)=>a.localeCompare(b));
+  const ok=f.start&&f.end&&dur>0&&f.who.length;
+  const dd=P(d),c=f.tipo==="grupal"?"var(--bur)":"var(--gold)";
+  m.innerHTML=`<div class="fhead"><button class="back" id="cx" aria-label="Volver">‹ Volver</button><h1>${s?"Cambiar clase":"Nueva clase"}</h1></div>
+  <div class="prev slot ${f.rec?"rec":""}" style="--c:${c}"><span class="t">${h12(f.start)}<small>${h12(f.end)}</small></span><span class="n">${f.who.length?esc(f.who.join(", ")):'<i style="color:var(--mut)">Elige alumnos</i>'}<small>${DIAS[dd.getDay()]} ${fmt(dd)} · ${f.tipo[0].toUpperCase()+f.tipo.slice(1)}${f.rec?" · Recuperación":""}</small></span></div>
+
+  <section class="fs"><h2 class="fl">Día</h2><label class="dateb"><span>${DIAS[dd.getDay()]} ${dd.getDate()} de ${MESL[dd.getMonth()]}</span><span class="chg">Cambiar</span><input type="date" id="fd" value="${d}" aria-label="Cambiar día"></label></section>
+
+  <section class="fs"><h2 class="fl">Empieza</h2><div class="chips scroll" id="hs">${HOURS.map(h=>{const v=pad(h)+":00";return`<button class="chip" data-h="${v}" aria-pressed="${f.start===v}">${h12(v)}</button>`}).join("")}</div>
+   <label class="other">Otra hora <input type="time" id="fs" value="${f.start}" step="900"></label></section>
+
+  <section class="fs"><h2 class="fl">Dura</h2><div class="chips">${DURS.map(([n,l])=>`<button class="chip" data-du="${n}" aria-pressed="${dur===n}" ${f.start?"":"disabled"}>${l}</button>`).join("")}</div>
+   <label class="other">Termina <input type="time" id="fe" value="${f.end}" step="900"></label></section>
+
+  <section class="fs"><h2 class="fl">Alumnos</h2>
+   ${f.who.length?`<div class="chips">${f.who.map((n,i)=>`<button class="chip on" data-rm="${i}" aria-label="Quitar ${esc(n)}">${esc(n)} <span aria-hidden="true">✕</span></button>`).join("")}</div>`:""}
+   <input class="search" id="sq" type="search" placeholder="Buscar o escribir un nombre" value="${esc(sq)}" autocomplete="off">
+   <div class="chips" id="pool"></div></section>
+
+  <section class="fs"><h2 class="fl">Tipo</h2><div class="seg">${["grupal","particular","pareja"].map(t=>`<button data-tp="${t}" aria-pressed="${f.tipo===t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join("")}</div></section>
+
+  <section class="fs"><h2 class="fl">Clase</h2><div class="seg"><button data-rc="0" aria-pressed="${!f.rec}">Normal</button><button data-rc="1" class="recb" aria-pressed="${f.rec}">Recuperación</button></div></section>
+
+  <div class="savebar">${s?'<button class="btn del" id="dl">Borrar</button>':""}<button class="btn big" id="sv" ${ok?"":"disabled"}>${ok?"Guardar":(!f.start?"Elige la hora":!f.who.length?"Elige alumnos":"Revisa la hora")}</button></div>`;
+  const re=()=>{const y=scrollY;formClase(m);scrollTo(0,y)};
+  m.querySelector("#cx").onclick=()=>{editing=null;sq="";render()};
+  const fd=m.querySelector("#fd");fd.onchange=()=>{if(fd.value){E.date=fd.value;re()}};
+  m.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{const keep=dur>0?dur:(f.tipo==="grupal"?60:120);f.start=b.dataset.h;f.end=addMin(f.start,keep);re()});
+  m.querySelector("#fs").onchange=e=>{const v=e.target.value;if(!v)return;const keep=dur>0?dur:60;f.start=v;f.end=addMin(v,keep);re()};
+  m.querySelectorAll("[data-du]").forEach(b=>b.onclick=()=>{f.end=addMin(f.start,+b.dataset.du);re()});
+  m.querySelector("#fe").onchange=e=>{if(e.target.value){f.end=e.target.value;re()}};
+  m.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{f.who.splice(+b.dataset.rm,1);re()});
+  const addWho=n=>{f.who.push(n);sq="";if(f.who.length===1){const st=ST.find(x=>x.name===n);if(st&&/particular|pareja/i.test(st.mod))f.tipo=/pareja/i.test(st.mod)?"pareja":"particular"}re()};
+  let pool=[];
+  const drawPool=()=>{const nq=MarineraParse.norm(sq);pool=names.filter(n=>!f.who.includes(n)&&(!nq||MarineraParse.norm(n).includes(nq)));
+    const custom=sq.trim()&&!names.some(n=>MarineraParse.norm(n)===nq)&&!f.who.includes(sq.trim());
+    const el=m.querySelector("#pool");el.innerHTML=pool.slice(0,nq?40:30).map(n=>`<button class="chip" data-ad="${esc(n)}">${esc(n)}</button>`).join("")+(custom?`<button class="chip add" data-ad="${esc(sq.trim())}">+ Agregar “${esc(sq.trim())}” como nuevo</button>`:"");
+    el.querySelectorAll("[data-ad]").forEach(b=>b.onclick=()=>addWho(b.dataset.ad))};
+  drawPool();
+  const si=m.querySelector("#sq");si.oninput=()=>{sq=si.value;drawPool()};
+  si.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const t=sq.trim();if(t)addWho(pool[0]&&MarineraParse.norm(t)?pool[0]:t)}};
+  m.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>{f.tipo=b.dataset.tp;re()});
+  m.querySelectorAll("[data-rc]").forEach(b=>b.onclick=()=>{f.rec=b.dataset.rc==="1";re()});
+  const run=async(fn,msg)=>{if(busy)return;busy=true;lockAll(m,true);m.querySelector("#sv").textContent="Guardando…";
+    try{await fn();const go=E.date;editing=null;sq="";toast(msg);sel=clamp(P(go));wk=mon(sel);strip();render();scrollTo(0,0)}catch(e){toast(e.message);re()}busy=false};
+  m.querySelector("#sv").onclick=()=>{if(!ok)return;run(async()=>{
+    if(!s)return addClass(E.date,f);
+    const b=dayBlock(d),c=compose(f);
+    if(E.date===d)return post({action:"set",tab:b.tab,cells:[{r:s.row,c:2*b.k+1,v:c.t,old:s.t},{r:s.row,c:2*b.k+2,v:c.n,old:s.n}]});
+    await post({action:"set",tab:b.tab,cells:[{r:s.row,c:2*b.k+1,v:"",old:s.t},{r:s.row,c:2*b.k+2,v:"",old:s.n}]});
+    return addClass(E.date,f);
+  },s?"Clase actualizada":"Clase agregada")};
+  const dl=m.querySelector("#dl");
+  if(dl)twoTap(dl,"¿Seguro? Toca otra vez",()=>run(()=>{const b=dayBlock(d);return post({action:"set",tab:b.tab,cells:[{r:s.row,c:2*b.k+1,v:"",old:s.t},{r:s.row,c:2*b.k+2,v:"",old:s.n}]})},"Clase borrada"));
+}
+
+/* --- Alumnos y planes --- */
+const AB={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,set:8,oct:9,nov:10,dic:11};
+function txt2iso(t){const x=MarineraParse.norm(t||"").match(/(\d{1,2})\s*(?:de\s*)?([a-z]{3})/);if(!x||AB[x[2]]==null)return"";
+  const n=today();let best=null;[n.getFullYear()-1,n.getFullYear(),n.getFullYear()+1].forEach(y=>{const d=new Date(y,AB[x[2]],+x[1]);if(!best||Math.abs(d-n)<Math.abs(best-n))best=d});return iso(best)}
+const iso2txt=s=>{if(!s)return"";const d=P(s);return d.getDate()+" "+MES[d.getMonth()]};
+const money=t=>{const v=String(t||"").replace(/[^\d.,]/g,"").replace(/,(?=\d{2}$)/,".").replace(/,/g,"");return v===""?null:+v};
+const fmoney=n=>n==null||isNaN(n)?"":"S/ "+n.toFixed(2);
+const KIND=h=>{const n=MarineraParse.norm(h);
+  if(n.startsWith("alumno"))return"name";if(n.startsWith("modalidad"))return"mod";if(n.startsWith("nivel"))return"niv";if(n.startsWith("dias"))return"dias";
+  if(n.startsWith("horario"))return"hor";if(n.startsWith("clases"))return"paq";if(n.startsWith("primera")||n.startsWith("ultima")||n.startsWith("renovacion"))return"date";
+  if(n.startsWith("monto"))return"monto";if(n.startsWith("pagado"))return"pagado";if(n.startsWith("saldo"))return"saldo";if(n.startsWith("estado"))return"est";if(n.startsWith("notas"))return"notas";return"txt"};
+const GROUPS=[["Alumno",["name","mod","niv"]],["Plan de clases",["paq","dias","hor","date"]],["Pagos",["monto","pagado","saldo","est"]],["Notas",["notas","txt"]]];
+const DSEM=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],DNORM=["lun","mar","mie","jue","vie","sab","dom"];
+function listAlumnos(el){
   const v=RAW&&(RAW.tabs.Alumnos||RAW.tabs.alumnos);
-  if(!v){el.innerHTML='<div class="empty">No encuentro la pestaña Alumnos.</div>';return}
-  const head=v[0]||[],tab=RAW.tabs.Alumnos?"Alumnos":"alumnos";
-  if(editing){
-    const row=editing.row,cur=row?(v[row-1]||[]):[];
-    el.innerHTML=`<form class="form" id="af"><h3>${row?esc(cur[0]||"Alumno"):"Nuevo alumno"}</h3>`+head.map((hd,i)=>{
-      const val=esc(cur[i]||""),long=/notas|horario/i.test(hd);
-      return `<label>${esc(hd)}${long?`<textarea data-c="${i}">${val}</textarea>`:`<input data-c="${i}" value="${val}" ${i===0?"required":""}>`}${AHINT[hd]?`<small>${AHINT[hd]}</small>`:""}</label>`}).join("")+
-      `<div class="acts"><button class="btn sec" type="button" id="cx">Cancelar</button>${row?'<button class="btn del" type="button" id="dl">Borrar</button>':""}<button class="btn" type="submit">Guardar</button></div></form>`;
-    const run=async(cells,ok)=>{if(busy)return;busy=true;el.querySelectorAll("button").forEach(x=>x.disabled=true);
-      try{if(cells.length)await post({action:"set",tab,cells});editing=null;toast(ok);render()}catch(e){toast(e.message);el.querySelectorAll("button").forEach(x=>x.disabled=false)}busy=false};
-    el.querySelector("#cx").onclick=()=>{editing=null;render()};
-    el.querySelector("#af").onsubmit=ev=>{ev.preventDefault();
-      let r=row;if(!r){const f=v.findIndex((x,i)=>i>0&&!String((x||[])[0]||"").trim());r=f>0?f+1:v.length+1}
-      const cells=[];el.querySelectorAll("[data-c]").forEach(x=>{const c=+x.dataset.c,o=row?String(cur[c]||""):"";if(x.value.trim()!==o.trim())cells.push({r,c:c+1,v:x.value.trim(),old:row?o:""})});
-      run(cells,"Alumno guardado")};
-    const dl=el.querySelector("#dl");
-    if(dl)dl.onclick=()=>{if(!confirm("¿Borrar a "+(cur[0]||"este alumno")+" de la pestaña Alumnos? Sus clases en el horario no se borran."))return;
-      run(head.map((_,i)=>({r:row,c:i+1,v:"",old:String(cur[i]||"")})).filter(x=>x.old.trim()),"Alumno borrado")};
-    return;
-  }
+  if(!v){el.innerHTML='<div class="empty">'+(RAW?"No encuentro la pestaña Alumnos en el Sheet.":"Cargando…")+'</div>';return}
+  const head=v[0]||[],col=n=>head.findIndex(h=>KIND(h)===n);
+  const cm=col("mod"),cp=col("paq"),ce=col("est"),cr=head.findIndex(h=>MarineraParse.norm(h).startsWith("renovacion"));
   const rows=v.map((r,i)=>({r,i})).filter(x=>x.i>0&&String((x.r||[])[0]||"").trim());
-  const col=n=>head.findIndex(h=>MarineraParse.norm(h).startsWith(n));
-  const cm=col("modalidad"),cp=col("clases"),cr=col("renovacion"),ce=col("estado");
-  el.innerHTML=`<p class="hint">Aquí cambias modalidad, paquete, fechas, pagos y notas. Lo que pongas en Primera clase y Renovación define el periodo del PDF.</p>
-    <div class="acts" style="margin-bottom:12px"><button class="btn" id="na">+ Nuevo alumno</button></div><div class="list">`+
-    rows.map(x=>`<button class="slot" data-r="${x.i+1}" style="--c:var(--bur);grid-template-columns:1fr auto"><span class="n">${esc(x.r[0])}<br><small style="color:var(--mut);font-weight:500">${esc([x.r[cm],x.r[cp]&&x.r[cp]+" clases",x.r[cr]&&"renueva "+x.r[cr],x.r[ce]].filter(Boolean).join(" · "))}</small></span><span class="go">Editar</span></button>`).join("")+'</div>';
-  el.querySelector("#na").onclick=()=>{editing={row:null};render();scrollTo(0,0)};
-  el.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{editing={row:+b.dataset.r};render();scrollTo(0,0)});
+  el.innerHTML=`<p class="hint">Aquí cambias el plan de cada alumno: paquete, fechas, pagos y notas. Las fechas de <b>primera clase</b> y <b>renovación</b> son las que salen en su PDF.</p>
+    <button class="btn big add" id="na"><span aria-hidden="true">+</span> Nuevo alumno</button>
+    <input class="search" id="aq" type="search" placeholder="Buscar alumno" value="${esc(aq)}" autocomplete="off"><div class="list">`+
+    rows.map(x=>{const pend=/pend/i.test(x.r[ce]||"");return `<button class="slot" data-n="${esc(MarineraParse.norm(x.r[0]))}" data-r="${x.i+1}" style="--c:var(--bur);grid-template-columns:1fr auto"><span class="n">${esc(x.r[0])}${pend?' <span class="badge pend">Debe</span>':""}<small>${esc([x.r[cm],x.r[cp]&&x.r[cp]+" clases",x.r[cr]&&"renueva "+x.r[cr]].filter(Boolean).join(" · "))}</small></span><span class="go" aria-hidden="true">›</span></button>`}).join("")+'<div class="empty" id="anone" hidden>Nadie con ese nombre.</div></div>';
+  el.querySelector("#na").onclick=()=>{editing={row:null,vals:head.map(()=>"")};render();scrollTo(0,0)};
+  const ai=el.querySelector("#aq"),af=()=>{const n=MarineraParse.norm(aq);let any=false;el.querySelectorAll(".slot").forEach(r=>{const ok=!n||r.dataset.n.includes(n);r.hidden=!ok;any=any||ok});el.querySelector("#anone").hidden=any};
+  ai.oninput=()=>{aq=ai.value;af()};af();
+  el.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{const r=+b.dataset.r;editing={row:r,vals:head.map((_,i)=>String((v[r-1]||[])[i]||""))};render();scrollTo(0,0)});
+}
+function formAlumno(m){
+  const v=RAW.tabs.Alumnos||RAW.tabs.alumnos,tab=RAW.tabs.Alumnos?"Alumnos":"alumnos",head=v[0]||[],E=editing,row=E.row,cur=row?(v[row-1]||[]):[],V=E.vals;
+  const idx=k=>head.map((h,i)=>KIND(h)===k?i:-1).filter(i=>i>=0);
+  const one=k=>idx(k)[0];
+  const field=i=>{const h=head[i],k=KIND(h),val=V[i]||"",id="f"+i;
+    const chips=(opts,multi)=>`<div class="chips">${opts.map(o=>`<button class="chip" data-c="${i}" data-o="${esc(o)}" aria-pressed="${MarineraParse.norm(val)===MarineraParse.norm(o)}">${esc(o)}</button>`).join("")}</div>`;
+    if(k==="name")return`<label class="fld">Nombre<input id="${id}" data-i="${i}" value="${esc(val)}" placeholder="Nombre del alumno" autocomplete="off"></label>`;
+    if(k==="mod")return`<div class="fld"><span>Modalidad</span>${chips(["Grupal","Particular","Pareja"])}</div>`;
+    if(k==="niv")return`<div class="fld"><span>Nivel</span>${chips(["Básico","Intermedio","Avanzado","Por confirmar"])}<input data-i="${i}" value="${esc(val)}" placeholder="U otro (ej. Niña de 4 años)"></div>`;
+    if(k==="paq")return`<div class="fld"><span>Clases del paquete</span>${chips(["4","8","12","16","24"])}<input data-i="${i}" inputmode="numeric" value="${esc(val)}" placeholder="Otro número"></div>`;
+    if(k==="dias"){const n=MarineraParse.norm(val);return`<div class="fld"><span>Días</span><div class="chips">${DSEM.map((d,j)=>`<button class="chip" data-dw="${i}" data-j="${j}" aria-pressed="${new RegExp("\\b"+DNORM[j]).test(n)}">${d}</button>`).join("")}</div></div>`}
+    if(k==="hor")return`<label class="fld">Horario<input data-i="${i}" value="${esc(val)}" placeholder="Ej. Mar y jue 19:00-20:00"></label>`;
+    if(k==="date"){const di=txt2iso(val);return`<label class="fld">${esc(h)}<span class="dateb small"><span>${val?esc(val):"Elegir fecha"}</span><span class="chg">${val?"Cambiar":"Elegir"}</span><input type="date" data-dt="${i}" value="${di}"></span></label>`}
+    if(k==="monto"||k==="pagado"||k==="saldo"){const n=money(val);return`<label class="fld">${esc(h.replace(/\s*\(S\/\)/,""))}<span class="money"><b>S/</b><input data-m="${i}" inputmode="decimal" value="${n==null?"":n}" placeholder="0.00" ${k==="saldo"?'aria-describedby="sh"':""}></span>${k==="saldo"?'<small id="sh">Se calcula solo: monto − pagado</small>':""}</label>`}
+    if(k==="est")return`<div class="fld"><span>Estado de pago</span>${chips(["Pagado","Pendiente"])}</div>`;
+    if(k==="notas")return`<label class="fld">Notas<textarea data-i="${i}" placeholder="Ej. 14/11 tomada · Sáb 21 pasa al 28">${esc(val)}</textarea></label>`;
+    return`<label class="fld">${esc(h)}<input data-i="${i}" value="${esc(val)}"></label>`};
+  const name=V[one("name")]||"";
+  const changed=head.some((_,i)=>(V[i]||"").trim()!==String(cur[i]||"").trim());
+  m.innerHTML=`<div class="fhead"><button class="back" id="cx" aria-label="Volver">‹ Volver</button><h1>${row?esc(cur[0]||"Alumno"):"Nuevo alumno"}</h1></div>`+
+    GROUPS.map(([t,ks])=>{const ii=head.map((h,i)=>ks.includes(KIND(h))?i:-1).filter(i=>i>=0);return ii.length?`<section class="fs card"><h2 class="fl">${t}</h2>${ii.map(field).join("")}</section>`:""}).join("")+
+    `<div class="savebar">${row?'<button class="btn del" id="dl">Borrar</button>':""}<button class="btn big" id="sv" ${name.trim()&&changed?"":"disabled"}>${!name.trim()?"Escribe el nombre":changed?"Guardar":"Sin cambios"}</button></div>`;
+  const re=()=>{const y=scrollY;formAlumno(m);scrollTo(0,y)};
+  const press=i=>m.querySelectorAll(`[data-c="${i}"]`).forEach(b=>b.setAttribute("aria-pressed",MarineraParse.norm(b.dataset.o)===MarineraParse.norm(V[i]||"")));
+  const updSave=()=>{const nm=(V[one("name")]||"").trim(),ch=head.some((_,i)=>(V[i]||"").trim()!==String(cur[i]||"").trim()),sv=m.querySelector("#sv");
+    sv.disabled=!(nm&&ch);sv.textContent=!nm?"Escribe el nombre":ch?"Guardar":"Sin cambios"};
+  const ms=one("monto"),pg=one("pagado"),sd=one("saldo"),es=one("est");
+  const recalc=()=>{if(ms==null||pg==null)return;const a=money(V[ms]),b=money(V[pg]);if(a==null)return;const r=a-(b||0);
+    if(sd!=null)V[sd]=fmoney(r);if(es!=null)V[es]=r<=0.001?"Pagado":"Pendiente"};
+  m.querySelector("#cx").onclick=()=>{editing=null;render()};
+  m.querySelectorAll("[data-i]").forEach(x=>x.oninput=()=>{const i=+x.dataset.i;V[i]=x.value;press(i);updSave()});
+  m.querySelectorAll("[data-m]").forEach(x=>x.oninput=()=>{const i=+x.dataset.m;V[i]=x.value.trim()===""?"":fmoney(money(x.value));
+    if(i!==sd){recalc();const si=sd!=null&&m.querySelector(`[data-m="${sd}"]`);if(si){const n=money(V[sd]);si.value=n==null?"":n}if(es!=null)press(es)}updSave()});
+  m.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const i=+b.dataset.c;V[i]=MarineraParse.norm(V[i])===MarineraParse.norm(b.dataset.o)?"":b.dataset.o;re()});
+  m.querySelectorAll("[data-dw]").forEach(b=>b.onclick=()=>{const i=+b.dataset.dw,n=MarineraParse.norm(V[i]||"");
+    const on=DNORM.map((d,j)=>new RegExp("\\b"+d).test(n));const j=+b.dataset.j;on[j]=!on[j];V[i]=DSEM.filter((_,k)=>on[k]).join(", ");re()});
+  m.querySelectorAll("[data-dt]").forEach(x=>x.onchange=()=>{V[+x.dataset.dt]=iso2txt(x.value);re()});
+  const run=async(cells,msg)=>{if(busy)return;busy=true;lockAll(m,true);m.querySelector("#sv").textContent="Guardando…";
+    try{if(cells.length)await post({action:"set",tab,cells});editing=null;toast(msg);render();scrollTo(0,0)}catch(e){toast(e.message);re()}busy=false};
+  m.querySelector("#sv").onclick=()=>{
+    let r=row;if(!r){const f=v.findIndex((x,i)=>i>0&&!String((x||[])[0]||"").trim());r=f>0?f+1:v.length+1}
+    const cells=[];head.forEach((_,c)=>{const o=row?String(cur[c]||""):"",nv=(V[c]||"").trim();if(nv!==o.trim())cells.push({r,c:c+1,v:nv,old:row?o:""})});
+    run(cells,row?"Alumno actualizado":"Alumno agregado")};
+  const dl=m.querySelector("#dl");
+  if(dl)twoTap(dl,"¿Seguro? Toca otra vez",()=>run(head.map((_,i)=>({r:row,c:i+1,v:"",old:String(cur[i]||"")})).filter(x=>x.old.trim()),"Alumno borrado"));
 }
 function setView(v){view=v;editing=null;try{localStorage.setItem("mar_view",v)}catch(e){}render();scrollTo(0,0)}
 function render(){
   document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===view?"page":"false"));
-  document.getElementById("strip").hidden=view==="alumnos"||view==="pdfs"||(view==="editar"&&emode==="alumnos");
+  document.getElementById("strip").hidden=view==="alumnos"||view==="pdfs"||(view==="editar"&&(emode==="alumnos"||!!editing||!PIN));
   document.querySelectorAll(".d").forEach(b=>{const on=b.dataset.d===iso(sel);b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on)});
   ({dia:vDia,semana:vSemana,alumnos:vAlumnos,pdfs:vPdfs,editar:vEditar})[view](document.getElementById("main"));
 }
