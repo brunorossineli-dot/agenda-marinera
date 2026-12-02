@@ -123,12 +123,42 @@ header{border-bottom-color:var(--silver)!important}
 .vt button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:600;color:var(--mut)}
 .vt button[aria-pressed="true"]{background:var(--bur);color:var(--on-bur);border-color:var(--bur)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#0B0B0C;border-top:1px solid var(--silver);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
 nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 10px;font-size:11.5px;font-weight:600;color:var(--mut)}
 nav.tabs button svg{width:22px;height:22px}
 nav.tabs button[aria-current="page"]{color:var(--bur)}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.show{opacity:1}
+.seg{display:flex;gap:6px;margin-bottom:14px}
+.seg button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:600;color:var(--mut)}
+.seg button[aria-pressed="true"]{background:var(--bur);color:var(--on-bur);border-color:var(--bur)}
+.form{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.form h3{margin:0;font-family:var(--f-display);font-size:15px}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--mut);min-width:0}
+.form label.ck{flex-direction:row;align-items:center;gap:10px;font-size:14px;color:var(--ink)}
+.form label.ck input{width:22px;height:22px;accent-color:var(--bur)}
+.form input:not([type=checkbox]),.form select,.form textarea{font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box;min-width:0}
+.form textarea{min-height:64px;resize:vertical}
+.form small{font-weight:500;color:var(--mut);font-size:11.5px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1;padding:12px 14px;border-radius:12px;font-weight:700;font-size:14px;background:var(--gold-metal);color:#0B0B0C;text-align:center}
+.btn.sec{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.btn.del{background:none;color:#F87171;border:1px solid #5A2A2A;flex:0 0 auto}
+.btn[disabled]{opacity:.5}
+.slot{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;position:relative;overflow:hidden}
+.slot::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.slot.rec::before{background:var(--silver-metal)}
+.slot .t{font-variant-numeric:tabular-nums;font-weight:700}
+.slot .n{font-weight:600;overflow-wrap:anywhere}
+.slot .go{color:var(--bur);font-size:13px;font-weight:600}
+.hint{font-size:12.5px;color:var(--mut);margin:0 0 12px;line-height:1.45}
+.pdf{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pdf div{flex:1;min-width:0}
+.pdf b{display:block;font-size:15px;overflow-wrap:anywhere}
+.pdf span{font-size:12.5px;color:var(--mut)}
+.pdf button{padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700;background:var(--chip);color:var(--bur);border:1px solid var(--line)}
+.pdf button.main{background:var(--gold-metal);color:#0B0B0C;border:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head><body>
@@ -143,11 +173,14 @@ nav.tabs button[aria-current="page"]{color:var(--bur)}
   <button data-v="dia" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg>Día</button>
   <button data-v="semana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Semana</button>
   <button data-v="alumnos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.6.8 2.6 2.4 3 5.2"/></svg>Alumnos</button>
+  <button data-v="pdfs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>PDFs</button>
+  <button data-v="editar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Editar</button>
 </div></nav>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="config.js"></script>
 <script src="parse.js"></script>
+<script src="pdf.js"></script>
 <script>
 let EV=[], ST=[];
 const DIAS=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],DC=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
@@ -169,7 +202,7 @@ const clamp=d=>d<START?START:(d>END?END:d);
 let show={upc:true,grupal:true,particular:true};
 try{const s=JSON.parse(localStorage.getItem("mar_show")||"null");if(s)Object.assign(show,s)}catch(e){}
 let sel=today(),wk=mon(sel),view="semana",q="",booted=false;
-try{const v=localStorage.getItem("mar_view");if(["dia","semana","alumnos"].includes(v))view=v}catch(e){}
+try{const v=localStorage.getItem("mar_view");if(["dia","semana","alumnos","pdfs","editar"].includes(v))view=v}catch(e){}
 const evs=d=>(byDate[iso(d)]||[]).filter(e=>show[e.type]);
 const label=e=>e.type==="grupal"?e.people.join(", "):e.title;
 function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("show"),1800)}
@@ -182,7 +215,7 @@ function strip(){
     const k=iso(d),has=(byDate[k]||[]).some(e=>e.type!=="upc");
     h+=`<button class="d ${has?"has":""} ${+d===+today()?"today":""} ${+d===+sel?"sel":""} ${d.getDay()===1&&+d!==+START?"mon":""}" data-d="${k}" aria-label="${DIAS[d.getDay()]} ${fmt(d)}" aria-pressed="${+d===+sel}"><span>${DC[d.getDay()]}</span><b>${d.getDate()}</b><i></i></button>`}
   el.innerHTML=h;
-  el.querySelectorAll(".d").forEach(b=>b.onclick=()=>{sel=P(b.dataset.d);wk=mon(sel);if(view==="alumnos")setView("dia");else render()});
+  el.querySelectorAll(".d").forEach(b=>b.onclick=()=>{sel=P(b.dataset.d);wk=mon(sel);if(view==="alumnos"||view==="pdfs")setView("dia");else{editing=null;render()}});
   const s=el.querySelector(".sel");if(s)s.scrollIntoView({inline:"center",block:"nearest"});
 }
 function chips(){return '<div class="chips">'+Object.keys(TL).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${show[k]}"><span class="dot" style="background:${TC[k]}"></span>${TL[k]}</button>`).join("")+'</div>'}
@@ -250,12 +283,174 @@ function vAlumnos(m){
     ${s.pago?`<div class="warn">${esc(s.pago)}</div>`:""}${s.nota?`<div class="m">${esc(s.nota)}</div>`:""}</div>`}).join("")+'</div>';
   const i=document.getElementById("q");i.oninput=()=>{q=i.value;const p=i.selectionStart;render();const j=document.getElementById("q");j.focus();j.setSelectionRange(p,p)};
 }
-function setView(v){view=v;try{localStorage.setItem("mar_view",v)}catch(e){}render();scrollTo(0,0)}
+/* ===== PDFs por alumno ===== */
+let RAW=null;
+function pdfList(){
+  const t=iso(today());
+  return ST.filter(s=>s.ev&&s.ev.length).map(s=>({s,up:s.ev.filter(e=>e.date>=t).length}))
+    .sort((a,b)=>(a.up?0:1)-(b.up?0:1)||a.s.name.localeCompare(b.s.name));
+}
+function pdfDoc(s){return MarineraPDF.build(s,iso(today()))}
+function pdfFile(s){return new File([pdfDoc(s).output("blob")],MarineraPDF.fileName(s.name),{type:"application/pdf"})}
+function vPdfs(m){
+  const L=pdfList(),ready=!!window.jspdf;
+  m.innerHTML=`<h1 style="margin-bottom:6px">PDFs de alumnos</h1><p class="hint">Se arman en el momento con lo que hay en el Sheet: una hoja por alumno, con clases normales y recuperaciones.</p>`+
+  (L.length?`<div class="acts" style="margin-bottom:12px"><button class="btn" id="allpdf" ${ready?"":"disabled"}>Compartir todos (${L.length})</button></div><div class="stl">`+L.map((x,i)=>{
+    const s=x.s,ren=s.ren?P(s.ren):null;
+    return `<div class="pdf"><div><b>${esc(s.name)}</b><span>${s.ev.length} ${s.ev.length===1?"sesión":"sesiones"} · ${x.up?x.up+" por venir":"sin clases por venir"}${ren?" · renueva "+fmt(ren):""}</span></div><button data-i="${i}" data-a="ver" ${ready?"":"disabled"}>Ver</button><button class="main" data-i="${i}" data-a="sh" ${ready?"":"disabled"}>Compartir</button></div>`}).join("")+'</div>'
+  :'<div class="empty">No hay alumnos con clases en el Sheet.</div>');
+  if(!ready){MarineraPDF.ensure().then(()=>{if(view==="pdfs")render()}).catch(()=>toast("Sin conexión para armar PDFs"));return}
+  m.querySelectorAll(".pdf button").forEach(b=>b.onclick=async()=>{
+    const s=L[+b.dataset.i].s;
+    try{
+      if(b.dataset.a==="ver"){const u=URL.createObjectURL(pdfDoc(s).output("blob"));const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return}
+      const f=pdfFile(s);
+      if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"Horario de "+s.name});
+      else{const u=URL.createObjectURL(f);const a=document.createElement("a");a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove()}
+    }catch(e){if(e&&e.name!=="AbortError")toast("No se pudo abrir el PDF")}
+  });
+  const all=document.getElementById("allpdf");
+  if(all)all.onclick=async()=>{
+    try{const fs=L.map(x=>pdfFile(x.s));
+      if(navigator.canShare&&navigator.canShare({files:fs}))await navigator.share({files:fs,title:"Horarios de alumnos"});
+      else fs.forEach(f=>{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()});
+    }catch(e){if(e&&e.name!=="AbortError")toast("No se pudieron compartir")}
+  };
+}
+
+/* ===== Editar (escribe en el Sheet con PIN) ===== */
+let PIN=null,emode="clases",editing=null,busy=false;
+try{PIN=localStorage.getItem("mar_pin")}catch(e){}
+try{const v=localStorage.getItem("mar_emode");if(v==="clases"||v==="alumnos")emode=v}catch(e){}
+const RG=/(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})/g;
+const TAGS=/\(\s*(recuperaci[oó]n|particular|pareja|sola)\s*\)/ig;
+async function post(body){
+  const url=(window.MARINERA_SCRIPT_URL||"").trim();
+  let r;try{r=await fetch(url,{method:"POST",body:JSON.stringify(Object.assign({pin:PIN},body))})}catch(e){throw new Error("Sin conexión")}
+  let j;try{j=await r.json()}catch(e){throw new Error("Falta activar la edición en el Apps Script")}
+  if(!j.ok){throw new Error({pin:"PIN incorrecto",conflict:"Alguien cambió esa celda antes. Revisa y vuelve a intentar",tab:"No existe la pestaña en el Sheet"}[j.error]||("Error: "+(j.msg||j.error)))}
+  if(j.tabs){apply(j);try{localStorage.setItem("mar_cache",JSON.stringify(j))}catch(e){}}
+  return j;
+}
+function monthTab(d){
+  if(!RAW)return null;const y=+d.slice(0,4),mo=+d.slice(5,7)-1;
+  return Object.keys(RAW.tabs).find(n=>{const t=String(((RAW.tabs[n]||[])[0]||[])[0]||"");const x=t.match(/([A-Za-zÁÉÍÓÚáéíóú]+)\s+(\d{4})/);return x&&MarineraParse.MESES[MarineraParse.norm(x[1])]===mo&&+x[2]===y})||null;
+}
+function dayBlock(d){
+  const tab=monthTab(d);if(!tab)return null;
+  const v=RAW.tabs[tab],day=String(+d.slice(8));let k=-1,start=-1,end=-1;
+  for(let i=1;i<v.length;i++){const r=v[i]||[];if(!MarineraParse.isHeaderRow(r))continue;
+    if(start>=0){end=i;break}
+    for(let j=0;j<7;j++)if(String(r[2*j]||"").trim()===day){k=j;start=i+1}}
+  if(start<0)return null;if(end<0)end=v.length;
+  const slots=[];for(let i=start;i<end;i++){const r=v[i]||[];slots.push({row:i+1,t:String(r[2*k]||""),n:String(r[2*k+1]||"")})}
+  return{tab,k,end,last:end===v.length,slots};
+}
+function parseSlot(s){
+  const rs=[...s.t.matchAll(RG)];
+  const p=x=>pad(+x);
+  return{start:rs.length?p(rs[0][1])+":"+rs[0][2]:"",end:rs.length?p(rs[rs.length-1][3])+":"+rs[rs.length-1][4]:"",
+    rec:/recuperaci/i.test(s.n),tipo:/\(\s*pareja\s*\)/i.test(s.n)?"pareja":(/\(\s*(particular|sola)\s*\)/i.test(s.n)?"particular":"grupal"),
+    who:s.n.replace(TAGS," ").replace(/\s+/g," ").replace(/[\s,]+$/,"").trim()}
+}
+const compose=f=>({t:`${f.start}-${f.end}`,n:f.who.trim()+(f.tipo!=="grupal"?` (${f.tipo})`:"")+(f.rec?" (recuperación)":"")});
+async function addClass(date,f){
+  const b=dayBlock(date);if(!b)throw new Error("El "+fmt(P(date))+" no está en el Sheet. Crea la pestaña de ese mes");
+  const c=compose(f),free=b.slots.find(s=>!s.t.trim()&&!s.n.trim());
+  let row,ins=null;
+  if(free)row=free.row;else if(b.last)row=b.end+1;else{row=b.end+1;ins=row}
+  return post({action:"set",tab:b.tab,insertBefore:ins,cells:[{r:row,c:2*b.k+1,v:c.t,old:""},{r:row,c:2*b.k+2,v:c.n,old:""}]});
+}
+function vEditar(m){
+  if(!PIN){
+    m.innerHTML=`<h1 style="margin-bottom:6px">Editar</h1><p class="hint">Los cambios se guardan directo en el Google Sheet y se ven al toque en la app y en los PDFs. Pide el PIN de edición.</p>
+    <form class="form" id="pinf"><label>PIN de edición<input id="pin" inputmode="numeric" autocomplete="off" type="password" required></label><div class="acts"><button class="btn" type="submit">Entrar</button></div></form>`;
+    document.getElementById("pinf").onsubmit=async ev=>{ev.preventDefault();PIN=document.getElementById("pin").value.trim();
+      try{await post({action:"check"});try{localStorage.setItem("mar_pin",PIN)}catch(e){}toast("Edición activada");render()}catch(e){PIN=null;toast(e.message)}};
+    return;
+  }
+  let h=`<div class="seg"><button data-e="clases" aria-pressed="${emode==="clases"}">Clases</button><button data-e="alumnos" aria-pressed="${emode==="alumnos"}">Alumnos y planes</button></div>`;
+  m.innerHTML=h+'<div id="ed"></div><div style="margin-top:18px;text-align:center"><button class="copy" id="lock">Cerrar edición en este equipo</button></div>';
+  m.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{emode=b.dataset.e;editing=null;try{localStorage.setItem("mar_emode",emode)}catch(e){}render()});
+  document.getElementById("lock").onclick=()=>{PIN=null;try{localStorage.removeItem("mar_pin")}catch(e){}render()};
+  (emode==="clases"?edClases:edAlumnos)(document.getElementById("ed"));
+}
+function names(){return ST.map(s=>`<option value="${esc(s.name)}">`).join("")}
+function edClases(el){
+  const d=iso(sel),b=RAW?dayBlock(d):null;
+  if(editing){
+    const s=editing.slot,f=s?parseSlot(s):{start:"",end:"",rec:false,tipo:"grupal",who:""};
+    el.innerHTML=`<form class="form" id="cf"><h3>${s?"Editar clase":"Nueva clase"}</h3>
+      <label>Fecha<input type="date" id="fd" value="${d}" required></label>
+      <div class="two"><label>Inicio<input type="time" id="fs" value="${f.start}" step="900" required></label><label>Fin<input type="time" id="fe" value="${f.end}" step="900" required></label></div>
+      <label>Alumno(s)<input id="fw" list="nl" value="${esc(f.who)}" placeholder="Ej. Helen, Eloy, Ariana Gonza" required><small>Varios alumnos separados por coma</small></label><datalist id="nl">${names()}</datalist>
+      <label>Tipo<select id="ft">${["grupal","particular","pareja"].map(t=>`<option value="${t}" ${f.tipo===t?"selected":""}>${t[0].toUpperCase()+t.slice(1)}</option>`).join("")}</select></label>
+      <label class="ck"><input type="checkbox" id="fr" ${f.rec?"checked":""}>Es recuperación</label>
+      <div class="acts"><button class="btn sec" type="button" id="cx">Cancelar</button>${s?'<button class="btn del" type="button" id="dl">Borrar</button>':""}<button class="btn" type="submit" id="sv">Guardar</button></div></form>`;
+    const val=()=>({start:fs.value,end:fe.value,who:fw.value,tipo:ft.value,rec:fr.checked});
+    const fs=el.querySelector("#fs"),fe=el.querySelector("#fe"),fw=el.querySelector("#fw"),ft=el.querySelector("#ft"),fr=el.querySelector("#fr"),fd=el.querySelector("#fd");
+    const run=async(fn,ok)=>{if(busy)return;busy=true;el.querySelectorAll("button").forEach(x=>x.disabled=true);
+      try{await fn();editing=null;toast(ok);sel=clamp(P(fd.value||d));wk=mon(sel);strip();render()}catch(e){toast(e.message);el.querySelectorAll("button").forEach(x=>x.disabled=false)}busy=false};
+    el.querySelector("#cx").onclick=()=>{editing=null;render()};
+    el.querySelector("#cf").onsubmit=ev=>{ev.preventDefault();const v=val();if(v.end<=v.start){toast("La hora de fin debe ser después del inicio");return}
+      run(async()=>{
+        if(!s)return addClass(fd.value,v);
+        const c=compose(v);
+        if(fd.value===d)return post({action:"set",tab:b.tab,cells:[{r:s.row,c:2*b.k+1,v:c.t,old:s.t},{r:s.row,c:2*b.k+2,v:c.n,old:s.n}]});
+        await post({action:"set",tab:b.tab,cells:[{r:s.row,c:2*b.k+1,v:"",old:s.t},{r:s.row,c:2*b.k+2,v:"",old:s.n}]});
+        return addClass(fd.value,v);
+      },"Guardado en el Sheet")};
+    const dl=el.querySelector("#dl");
+    if(dl)dl.onclick=()=>{if(!confirm("¿Borrar esta clase del Sheet?"))return;run(()=>post({action:"set",tab:b.tab,cells:[{r:s.row,c:2*b.k+1,v:"",old:s.t},{r:s.row,c:2*b.k+2,v:"",old:s.n}]}),"Clase borrada")};
+    return;
+  }
+  const list=b?b.slots.filter(s=>s.n.trim()&&s.t.match(RG)):[];
+  el.innerHTML=`<div class="dayhead"><div><h1>${DIAS[sel.getDay()]} ${sel.getDate()} de ${MESL[sel.getMonth()]}</h1><p>Toca una clase para cambiarla</p></div></div>`+
+    (!RAW?'<div class="empty">Cargando el Sheet…</div>':!b?'<div class="empty">Ese día no está en el Sheet. Crea la pestaña del mes primero.</div>':
+    '<div class="list">'+(list.length?list.map((s,i)=>{const upc=/campus/i.test(s.n),f=parseSlot(s),c=upc?"var(--upc)":(f.tipo==="grupal"?"var(--bur)":"var(--gold)");
+      return `<button class="slot ${f.rec?"rec":""}" data-i="${i}" style="--c:${c}" ${upc?"disabled":""}><span class="t">${f.start}<br><small style="color:var(--mut);font-weight:500">${f.end}</small></span><span class="n">${esc(upc?s.n.split("\n")[0]:f.who)}${f.rec?' <span class="badge rec">Rec.</span>':""}${f.tipo!=="grupal"&&!upc?` <small style="color:var(--mut)">· ${f.tipo}</small>`:""}</span><span class="go">${upc?"Universidad":"Editar"}</span></button>`}).join(""):'<div class="empty">Sin clases este día.</div>')+'</div>'+
+    '<div class="acts" style="margin-top:14px"><button class="btn" id="nw2">+ Agregar clase este día</button></div>');
+  el.querySelectorAll(".slot").forEach(x=>x.onclick=()=>{editing={slot:list[+x.dataset.i]};render();scrollTo(0,0)});
+  const nb=el.querySelector("#nw2");if(nb)nb.onclick=()=>{editing={slot:null};render();scrollTo(0,0)};
+}
+const AHINT={"Primera clase":"Ej. 13 nov","Última clase":"Ej. 10 dic","Renovación":"Ej. 10 dic","Clases del paquete":"Número de clases","Estado de pago":"Pagado / Pendiente","Modalidad":"Grupal / Particular / Pareja"};
+function edAlumnos(el){
+  const v=RAW&&(RAW.tabs.Alumnos||RAW.tabs.alumnos);
+  if(!v){el.innerHTML='<div class="empty">No encuentro la pestaña Alumnos.</div>';return}
+  const head=v[0]||[],tab=RAW.tabs.Alumnos?"Alumnos":"alumnos";
+  if(editing){
+    const row=editing.row,cur=row?(v[row-1]||[]):[];
+    el.innerHTML=`<form class="form" id="af"><h3>${row?esc(cur[0]||"Alumno"):"Nuevo alumno"}</h3>`+head.map((hd,i)=>{
+      const val=esc(cur[i]||""),long=/notas|horario/i.test(hd);
+      return `<label>${esc(hd)}${long?`<textarea data-c="${i}">${val}</textarea>`:`<input data-c="${i}" value="${val}" ${i===0?"required":""}>`}${AHINT[hd]?`<small>${AHINT[hd]}</small>`:""}</label>`}).join("")+
+      `<div class="acts"><button class="btn sec" type="button" id="cx">Cancelar</button>${row?'<button class="btn del" type="button" id="dl">Borrar</button>':""}<button class="btn" type="submit">Guardar</button></div></form>`;
+    const run=async(cells,ok)=>{if(busy)return;busy=true;el.querySelectorAll("button").forEach(x=>x.disabled=true);
+      try{if(cells.length)await post({action:"set",tab,cells});editing=null;toast(ok);render()}catch(e){toast(e.message);el.querySelectorAll("button").forEach(x=>x.disabled=false)}busy=false};
+    el.querySelector("#cx").onclick=()=>{editing=null;render()};
+    el.querySelector("#af").onsubmit=ev=>{ev.preventDefault();
+      let r=row;if(!r){const f=v.findIndex((x,i)=>i>0&&!String((x||[])[0]||"").trim());r=f>0?f+1:v.length+1}
+      const cells=[];el.querySelectorAll("[data-c]").forEach(x=>{const c=+x.dataset.c,o=row?String(cur[c]||""):"";if(x.value.trim()!==o.trim())cells.push({r,c:c+1,v:x.value.trim(),old:row?o:""})});
+      run(cells,"Alumno guardado")};
+    const dl=el.querySelector("#dl");
+    if(dl)dl.onclick=()=>{if(!confirm("¿Borrar a "+(cur[0]||"este alumno")+" de la pestaña Alumnos? Sus clases en el horario no se borran."))return;
+      run(head.map((_,i)=>({r:row,c:i+1,v:"",old:String(cur[i]||"")})).filter(x=>x.old.trim()),"Alumno borrado")};
+    return;
+  }
+  const rows=v.map((r,i)=>({r,i})).filter(x=>x.i>0&&String((x.r||[])[0]||"").trim());
+  const col=n=>head.findIndex(h=>MarineraParse.norm(h).startsWith(n));
+  const cm=col("modalidad"),cp=col("clases"),cr=col("renovacion"),ce=col("estado");
+  el.innerHTML=`<p class="hint">Aquí cambias modalidad, paquete, fechas, pagos y notas. Lo que pongas en Primera clase y Renovación define el periodo del PDF.</p>
+    <div class="acts" style="margin-bottom:12px"><button class="btn" id="na">+ Nuevo alumno</button></div><div class="list">`+
+    rows.map(x=>`<button class="slot" data-r="${x.i+1}" style="--c:var(--bur);grid-template-columns:1fr auto"><span class="n">${esc(x.r[0])}<br><small style="color:var(--mut);font-weight:500">${esc([x.r[cm],x.r[cp]&&x.r[cp]+" clases",x.r[cr]&&"renueva "+x.r[cr],x.r[ce]].filter(Boolean).join(" · "))}</small></span><span class="go">Editar</span></button>`).join("")+'</div>';
+  el.querySelector("#na").onclick=()=>{editing={row:null};render();scrollTo(0,0)};
+  el.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{editing={row:+b.dataset.r};render();scrollTo(0,0)});
+}
+function setView(v){view=v;editing=null;try{localStorage.setItem("mar_view",v)}catch(e){}render();scrollTo(0,0)}
 function render(){
   document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===view?"page":"false"));
-  document.getElementById("strip").hidden=view==="alumnos";
+  document.getElementById("strip").hidden=view==="alumnos"||view==="pdfs"||(view==="editar"&&emode==="alumnos");
   document.querySelectorAll(".d").forEach(b=>{const on=b.dataset.d===iso(sel);b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on)});
-  ({dia:vDia,semana:vSemana,alumnos:vAlumnos})[view](document.getElementById("main"));
+  ({dia:vDia,semana:vSemana,alumnos:vAlumnos,pdfs:vPdfs,editar:vEditar})[view](document.getElementById("main"));
 }
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
 document.getElementById("goToday").onclick=()=>{sel=clamp(today());wk=mon(sel);if(view==="alumnos")view="dia";strip();render();load()};
@@ -264,7 +459,7 @@ function stamp(d,extra){const t=d?new Date(d):null;subEl.textContent=(t&&!isNaN(
 function apply(j){
   let d;try{d=j.tabs?MarineraParse.build(j.tabs):j}catch(e){console.error(e);return false}
   if(!d||!Array.isArray(d.EV))return false;
-  EV=d.EV;ST=d.ST||[];index();
+  if(j.tabs)RAW=j;EV=d.EV;ST=d.ST||[];index();
   if(!booted){sel=clamp(today());wk=mon(sel);booted=true}else{sel=clamp(sel)}
   strip();render();stamp(j.updated);return true;
 }

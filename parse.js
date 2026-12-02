@@ -69,11 +69,11 @@
     const al = (tabs.Alumnos || tabs.alumnos || []);
     const head = (al[0] || []).map(norm);
     const col = name => head.findIndex(h => h.startsWith(name));
-    const C = { a: col("alumno"), mod: col("modalidad"), niv: col("nivel"), dias: col("dias"), hor: col("horario"), paq: col("clases"), ren: col("renovacion"), saldo: col("saldo"), est: col("estado"), notas: col("notas") };
+    const C = { a: col("alumno"), mod: col("modalidad"), niv: col("nivel"), dias: col("dias"), hor: col("horario"), paq: col("clases"), pri: col("primera"), ren: col("renovacion"), saldo: col("saldo"), est: col("estado"), notas: col("notas") };
     const g = (r, i) => i >= 0 ? String(r[i] == null ? "" : r[i]).trim() : "";
     const alumnos = al.slice(1).filter(r => g(r, C.a)).map(r => ({
       name: g(r, C.a), key: norm(g(r, C.a)), mod: g(r, C.mod) || "", niv: g(r, C.niv), dias: g(r, C.dias), hor: g(r, C.hor),
-      paq: g(r, C.paq), ren: g(r, C.ren), saldo: g(r, C.saldo), est: g(r, C.est), notas: g(r, C.notas)
+      paq: g(r, C.paq), pri: g(r, C.pri), ren: g(r, C.ren), saldo: g(r, C.saldo), est: g(r, C.est), notas: g(r, C.notas)
     }));
     const uniq = []; const seen = new Set();
     alumnos.forEach(a => { if (!seen.has(a.key)) { seen.add(a.key); uniq.push(a); } });
@@ -97,6 +97,7 @@
       } else merged.push(Object.assign({}, e));
     });
     merged.forEach(e => {
+      e.count = e._n || 1;
       if (e._n) { e.note = [e.note, e._n + " clases seguidas"].filter(Boolean).join(" · "); delete e._n; }
       if (e.type === "grupal") e.people = e.title.split(/,/).map(s => s.trim()).filter(Boolean);
       if (e.type === "particular") e.people = [e.title];
@@ -106,33 +107,39 @@
     const years = merged.map(e => +e.date.slice(0, 4));
     const yr = years.length ? Math.max(...years) : new Date().getFullYear();
     const keys = uniq.map(a => a.key).filter(Boolean);
-    const datesBy = {}; keys.forEach(k => datesBy[k] = new Set());
+    const datesBy = {}, evBy = {}; keys.forEach(k => { datesBy[k] = new Set(); evBy[k] = []; });
     const has = (txt, k) => (" " + txt + " ").includes(" " + k + " ");
     merged.forEach(e => {
       if (e.type === "upc") return;
       const txt = norm(e.title);
       let hit = keys.filter(k => has(txt, k));
       hit = hit.filter(k => !hit.some(o => o !== k && o.length > k.length && has(o, k)));
-      hit.forEach(k => datesBy[k].add(e.date));
+      hit.forEach(k => { datesBy[k].add(e.date); evBy[k].push(e); });
     });
     const parseRen = s => {
       const m = norm(s).match(/^(\d{1,2}) ([a-z]{3})/); if (!m || ABR[m[2]] == null) return null;
-      let y = yr; const mo = ABR[m[2]];
-      const lastMo = merged.length ? +merged[merged.length - 1].date.slice(5, 7) - 1 : mo;
-      if (mo < lastMo - 6) y++;
-      return y + "-" + pad(mo + 1) + "-" + pad(+m[1]);
+      // año más cercano a hoy (sirve al cruzar de diciembre a enero)
+      const mo = ABR[m[2]], now = new Date(), y0 = now.getFullYear();
+      let best = null;
+      [y0 - 1, y0, y0 + 1].forEach(y => { const t = new Date(y, mo, +m[1]); if (!best || Math.abs(t - now) < Math.abs(best.t - now)) best = { y, t }; });
+      return best.y + "-" + pad(mo + 1) + "-" + pad(+m[1]);
     };
     const st = uniq.map(a => {
       const saldo = a.saldo && !/^s?\/?\s*0([.,]0+)?$/i.test(a.saldo.replace(/\s/g, "")) && /pend/i.test(a.est || "pend") ? "Saldo pendiente " + a.saldo : null;
+      const ren = parseRen(a.ren), pri = parseRen(a.pri);
+      const mine = evBy[a.key] || [];
+      const ev = mine.filter(e => (!pri || e.date >= pri) && (!ren || e.date <= ren))
+        .map(e => ({ date: e.date, start: e.start, end: e.end, recup: /recuperaci/i.test(e.note), n: e.count, title: e.title }));
       return {
         name: a.name, label: a.name, mod: a.mod || "—", niv: a.niv || "Por confirmar",
         dates: [...datesBy[a.key]].sort(), hor: [a.hor || a.dias || ""].filter(Boolean),
-        paq: a.paq ? +a.paq || a.paq : null, ren: parseRen(a.ren), pago: saldo, nota: a.notas
+        paq: a.paq ? +a.paq || a.paq : null, ren, pri, pago: saldo, nota: a.notas,
+        saldo: a.saldo, est: a.est, ev, after: !!ren && mine.some(e => e.date > ren)
       };
     });
     return { EV: merged, ST: st };
   }
 
-  root.MarineraParse = { build, parseMonth, norm };
+  root.MarineraParse = { build, parseMonth, norm, isHeaderRow, MESES };
   if (typeof module !== "undefined") module.exports = root.MarineraParse;
 })(typeof window !== "undefined" ? window : globalThis);
