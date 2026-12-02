@@ -185,6 +185,7 @@ nav.tabs button[aria-current="page"]{color:var(--bur)}
 .chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px;scroll-snap-type:x proximity}
 .chips.scroll::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:15px;font-weight:600;color:var(--ink);scroll-snap-align:start}
+.fs .chip[aria-pressed="false"],.fld .chip[aria-pressed="false"]{opacity:1}
 .chip[aria-pressed="true"],.chip.on{background:var(--bur);color:var(--on-bur);border-color:var(--bur)}
 .chip.on span{margin-left:4px;opacity:.7}
 .chip.add{border-style:dashed;color:var(--bur)}
@@ -192,6 +193,10 @@ nav.tabs button[aria-current="page"]{color:var(--bur)}
 .other{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13.5px;color:var(--mut);font-weight:600}
 .other input,.money input,.fld input,.fld textarea{font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0;box-sizing:border-box}
 .other input{width:auto}
+.chip.day{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:6px 14px;min-width:62px;min-height:54px;border-radius:14px}
+.chip.day small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.75;margin-bottom:2px}
+.dpick{color-scheme:dark}.other input{color-scheme:dark}
+.fld .dv{color:var(--ink);font-weight:700;margin-left:4px}
 .dateb{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:16px;overflow:hidden}
 .dateb.small{padding:11px 12px;font-size:15px;background:var(--bg);color:var(--ink)}
 .dateb .chg{color:var(--bur);font-size:14px}
@@ -472,7 +477,8 @@ function formClase(m){
   m.innerHTML=`<div class="fhead"><button class="back" id="cx" aria-label="Volver">‹ Volver</button><h1>${s?"Cambiar clase":"Nueva clase"}</h1></div>
   <div class="prev slot ${f.rec?"rec":""}" style="--c:${c}"><span class="t">${h12(f.start)}<small>${h12(f.end)}</small></span><span class="n">${f.who.length?esc(f.who.join(", ")):'<i style="color:var(--mut)">Elige alumnos</i>'}<small>${DIAS[dd.getDay()]} ${fmt(dd)} · ${f.tipo[0].toUpperCase()+f.tipo.slice(1)}${f.rec?" · Recuperación":""}</small></span></div>
 
-  <section class="fs"><h2 class="fl">Día</h2><label class="dateb"><span>${DIAS[dd.getDay()]} ${dd.getDate()} de ${MESL[dd.getMonth()]}</span><span class="chg">Cambiar</span><input type="date" id="fd" value="${d}" aria-label="Cambiar día"></label></section>
+  <section class="fs"><h2 class="fl">Día</h2><div class="chips scroll" id="ds">${(()=>{const t=today(),out=[];for(let k=-1;k<21;k++){const x=add(t,k),v=iso(x);out.push(`<button class="chip day" data-dd="${v}" aria-pressed="${v===E.date}"><small>${k===0?"Hoy":k===1?"Mañana":DC[x.getDay()]}</small>${x.getDate()} ${MES[x.getMonth()]}</button>`)}return out.join("")})()}</div>
+   <label class="other">Otra fecha <input type="date" id="fd" value="${E.date}"></label></section>
 
   <section class="fs"><h2 class="fl">Empieza</h2><div class="chips scroll" id="hs">${HOURS.map(h=>{const v=pad(h)+":00";return`<button class="chip" data-h="${v}" aria-pressed="${f.start===v}">${h12(v)}</button>`}).join("")}</div>
    <label class="other">Otra hora <input type="time" id="fs" value="${f.start}" step="900"></label></section>
@@ -493,6 +499,8 @@ function formClase(m){
   const re=()=>{const y=scrollY;formClase(m);scrollTo(0,y)};
   m.querySelector("#cx").onclick=()=>{editing=null;sq="";render()};
   const fd=m.querySelector("#fd");fd.onchange=()=>{if(fd.value){E.date=fd.value;re()}};
+  m.querySelectorAll("[data-dd]").forEach(b=>b.onclick=()=>{E.date=b.dataset.dd;re()});
+  {const on=m.querySelector('#ds [aria-pressed="true"]');if(on)on.scrollIntoView({block:"nearest",inline:"center",behavior:"instant"})}
   m.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{const keep=dur>0?dur:(f.tipo==="grupal"?60:120);f.start=b.dataset.h;f.end=addMin(f.start,keep);re()});
   m.querySelector("#fs").onchange=e=>{const v=e.target.value;if(!v)return;const keep=dur>0?dur:60;f.start=v;f.end=addMin(v,keep);re()};
   m.querySelectorAll("[data-du]").forEach(b=>b.onclick=()=>{f.end=addMin(f.start,+b.dataset.du);re()});
@@ -562,7 +570,7 @@ function formAlumno(m){
     if(k==="paq")return`<div class="fld"><span>Clases del paquete</span>${chips(["4","8","12","16","24"])}<input data-i="${i}" inputmode="numeric" value="${esc(val)}" placeholder="Otro número"></div>`;
     if(k==="dias"){const n=MarineraParse.norm(val);return`<div class="fld"><span>Días</span><div class="chips">${DSEM.map((d,j)=>`<button class="chip" data-dw="${i}" data-j="${j}" aria-pressed="${new RegExp("\\b"+DNORM[j]).test(n)}">${d}</button>`).join("")}</div></div>`}
     if(k==="hor")return`<label class="fld">Horario<input data-i="${i}" value="${esc(val)}" placeholder="Ej. Mar y jue 19:00-20:00"></label>`;
-    if(k==="date"){const di=txt2iso(val);return`<label class="fld">${esc(h)}<span class="dateb small"><span>${val?esc(val):"Elegir fecha"}</span><span class="chg">${val?"Cambiar":"Elegir"}</span><input type="date" data-dt="${i}" value="${di}"></span></label>`}
+    if(k==="date"){const di=txt2iso(val);return`<label class="fld"><span>${esc(h)}${val?` · <b class="dv">${esc(val)}</b>`:""}</span><input type="date" class="dpick" data-dt="${i}" value="${di}"></label>`}
     if(k==="monto"||k==="pagado"||k==="saldo"){const n=money(val);return`<label class="fld">${esc(h.replace(/\s*\(S\/\)/,""))}<span class="money"><b>S/</b><input data-m="${i}" inputmode="decimal" value="${n==null?"":n}" placeholder="0.00" ${k==="saldo"?'aria-describedby="sh"':""}></span>${k==="saldo"?'<small id="sh">Se calcula solo: monto − pagado</small>':""}</label>`}
     if(k==="est")return`<div class="fld"><span>Estado de pago</span>${chips(["Pagado","Pendiente"])}</div>`;
     if(k==="notas")return`<label class="fld">Notas<textarea data-i="${i}" placeholder="Ej. 14/11 tomada · Sáb 21 pasa al 28">${esc(val)}</textarea></label>`;
